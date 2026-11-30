@@ -4,7 +4,7 @@ description: >-
   Use when 用户要画架构图、分层图、流程图、时序图、路线图、胶囊图、
   泳道图、增加泳道图、给 md 加图、分工时间表，或说内化图样式、对照这张图画、这张图做成 skill、
   图的样式目录、不确定该用哪种图、/draw；以及画成了错的那一种、
-  新图该新建 skill 还是改旧 skill。不是具体画法。
+  新图该新建 skill 还是改旧 skill、可交互框图、工程图纸框图。不是具体画法。
 ---
 
 # 图样式目录（路由）
@@ -54,6 +54,7 @@ description: >-
 | 中心六边形 + 周围模块六边形 + 外侧圆角功能卡、FUNCTION LIST、辐射功能全景 | `fig-hub-function-map` |
 | 贴顶生命线、消息往返、ioctl/MSI 请求返回、sequenceDiagram | Markdown 源 `sequenceDiagram`；HTML → `html-sequence-swimlane` |
 | REA 反编译/逆向架构文档、`architecture.html`、.so/.apk 静态分析分层页（指标卡+层带 SVG+证据链） | `rea-architecture-html` |
+| 可交互系统框图：左栏视角+信号图例、模块卡+正交走线、点击 Inspector、图签、双拓扑、工程图纸 hairline；飞书 /page/ 妙搭交互框图 | `html-interactive-block-diagram` |
 
 ### 转换（已有图改格式，不是新构图）
 
@@ -103,6 +104,10 @@ description: >-
 | 飞书导出的 SVG = 可编辑辐射图 | 导出常是一张 `<image>` 位图，要重画内联 SVG |
 | REA「架构分析」= md2html / 深色卡片墙 / Mermaid | 单文件 `architecture.html` 层带 SVG → `rea-architecture-html`；`.layer` sidecar 仍是 `markdown-to-html` |
 | 只说「画个架构图」= REA 分析页 | 无 REA/反编译/产物证据时仍走 §0 菜单 |
+| 可交互框图 = 分层卡片墙 / 辐射功能图 | 要能点模块、过滤信号、正交走线+图签 → `html-interactive-block-diagram` |
+| 可交互框图 = Mermaid flowchart / md 内联 SVG | 交卷是独立 HTML（或妙搭创意页），禁止围栏硬凑 |
+| 可交互框图 = REA architecture.html | 无反编译产物、是工程互联图纸 → `html-interactive-block-diagram` |
+| 飞书 /page/ 交互页 = 云文档 docx | `/page/` 是妙搭 HTML，走 `lark-apps` + 本图种，不要 `docs +fetch` |
 
 ## 2. 选媒介（交卷）
 
@@ -135,6 +140,7 @@ description: >-
 | 分层卡片 → draw.io / 时序 → draw.io | 本地 `.drawio` |
 | 内化成 Skill | §3，不构图 |
 | REA 架构分析 HTML | 产物旁 `architecture.html`（`rea-architecture-html`）；跳过 /draw 菜单 |
+| 可交互系统框图 | 独立 HTML 或妙搭创意 `html`（`html-interactive-block-diagram` + `lark-apps`）；禁止 sidecar / 内联 SVG |
 
 **多出口（才采用 Q2）：** 胶囊图、Mermaid 分层架构（围栏，不是 SVG 关系图）。有样式 Skill 时先样式后媒介，不要只走 whiteboard-cli 默认色板。
 
@@ -168,6 +174,7 @@ description: >-
 - 「按辐射功能全景画」「走 `fig-hub-function-map`」
 - 「按上下交错时间线画」「走 `fig-alternating-timeline`」
 - 「REA 架构文档 / 反编译输出 architecture.html」「走 `rea-architecture-html`」
+- 「按可交互框图 / 工程图纸交互框图画」「走 `html-interactive-block-diagram`」
 - 「对照这张图内化成 Skill，先查目录有没有同类」
 - 只说「画个架构图」→ 先出一轮菜单 + §5 大纲，不要直接画 Mermaid
 
@@ -215,6 +222,19 @@ subgraph / 层（上→下）：
 产物路径（.so / .apk / 分析目录）：
 证据目录（decompiled/ 等）：
 architecture.html 落点（默认产物旁）：
+```
+
+**可交互系统框图**
+```
+标题 / 英文副标题：
+拓扑（每套：id / 中文名 / 英文 / 一句话 tag / 图号）：
+  - 分区 regions（名 + 大致左右列）：
+  - 模块（id / M-xx / kind / 标题 / 英文 / bullets 或 note / pins / detail）：
+  - 连线（from→to / 信号类型 data|ctrl|clk|io|pwr|mgmt / 标签）：
+视角（全部 + 每切面包含哪些模块 id）：
+要不要第二套拓扑对比（对比行：维度 / T1 / T2）：
+清单页（要 / 不要；列名）：
+落点（本地 HTML 路径 或 妙搭创意页）：
 ```
 
 **深色分层卡片（HTML sidecar）**

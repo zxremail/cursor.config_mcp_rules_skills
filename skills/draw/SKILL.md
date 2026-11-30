@@ -4,7 +4,7 @@ description: >-
   Use when the user types /draw to pick a diagram visual language from the
   catalog, then draw.   Slash menu for 画图 / 架构图 / 胶囊图 / 路线图 / 时序图 /
   泳道图 / 时间线 / 并排竖卡 / 辐射功能全景 / 分层关系图 /
-  REA 架构分析 HTML.
+  REA 架构分析 HTML / 可交互系统框图.
 disable-model-invocation: true
 ---
 
@@ -41,6 +41,7 @@ disable-model-invocation: true
 | seq-drawio | 转换：Mermaid 时序图 → draw.io |
 | internalize | 其它：把对照图内化成 Skill |
 | rea-arch-html | 新画：REA 反编译架构分析 HTML（architecture.html） |
+| interactive-block | 新画：可交互系统框图（工程图纸 + Inspector） |
 
 选定后 `kind` → Skill：
 
@@ -64,12 +65,13 @@ disable-model-invocation: true
 | cards-drawio | `cards-to-drawio` |
 | seq-drawio | `mermaid-to-drawio` |
 | rea-arch-html | `rea-architecture-html` |
+| interactive-block | `html-interactive-block-diagram` |
 
 **Q2 `medium`**：飞书画板 / MD→飞书文档 / 独立 HTML / HTML 幻灯片 / 本图种默认。
 
 选定后：
 
-1. 目录 §2「固定出口」的图种 **忽略 Q2**，用表里的默认。含：`tinted-cards`、`dark-cards`、`seq-html`、`roadmap`、`alt-timeline`、`assign`、`h-swimlane`、`v-swimlane`、`side-flowcards`、`hub-fnmap`、`dark-bands`、`dark-layer-rel`、`landing-phases`、`cards-drawio`、`seq-drawio`、`rea-arch-html`。
+1. 目录 §2「固定出口」的图种 **忽略 Q2**，用表里的默认。含：`tinted-cards`、`dark-cards`、`seq-html`、`roadmap`、`alt-timeline`、`assign`、`h-swimlane`、`v-swimlane`、`side-flowcards`、`hub-fnmap`、`dark-bands`、`dark-layer-rel`、`landing-phases`、`cards-drawio`、`seq-drawio`、`rea-arch-html`、`interactive-block`。
 2. `capsule` / `mermaid-flow` 才采用 Q2；选了「本图种默认」时：胶囊→飞书画板，Mermaid 架构→本地 `.md`。
 3. `internalize` → 目录 §3，不出填空构图大纲。
 4. Read 对应样式 Skill。
