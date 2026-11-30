@@ -11,7 +11,7 @@ description: >-
 
 # 可交互系统框图（工程图纸 explorer）
 
-浅色工程图纸：hairline、点阵底、图签。左栏管视角与信号过滤，中间 SVG 画布可缩放平移，点击模块弹出右侧 Inspector。业务条文只进 `data.jsx`，不要写进本 Skill。
+浅色工程图纸：hairline、点阵底、图签。左栏管视角与信号过滤，中间 SVG 画布可缩放平移，点击模块弹出右侧 Inspector。业务条文只进数据层，不要写进本 Skill：多文件工程放 `data.jsx`；用户明确要求单个 `index.html` 时，集中放在独立 `DATA` 常量区，渲染组件只读该数据。
 
 不确定图种 → `diagram-style-catalog`。
 交卷：**独立 HTML**（本地单页或飞书妙搭创意 `app_type=html`）。禁止 Mermaid、禁止 md 内联 SVG 冒充、禁止 `markdown-to-html` sidecar。深色主题滚动条走 `html-dark-scrollbars`。发到妙搭走 `lark-apps`。
@@ -31,7 +31,7 @@ description: >-
 | 图纸感：图签、正交走线、未上电走线 | 反编译分层页 → `rea-architecture-html` |
 | 要给非工程师扫读 + 给工程师点进去 | 作业交接泳道 → `fig-horizontal-swimlane` |
 
-只换一套模块/连线数据 → 改 `data.jsx`，不要新建 Skill。
+只换一套模块/连线数据 → 多文件工程改 `data.jsx`，单文件改 `DATA` 常量区，不要新建 Skill。
 
 ## 页面壳
 
@@ -49,7 +49,7 @@ TweaksPanel：浅色图纸 / 深色仪器、强调色、走线标注、信号流
 
 页签不必三页都做：框图页是核心；**画板总览** = 两套拓扑并排缩小图（不可交互或弱交互）；**清单** = 表格 + 跳回模块。
 
-## 数据模型（`data.jsx`）
+## 数据模型（多文件 `data.jsx` / 单文件 `DATA`）
 
 拓扑：
 
@@ -195,7 +195,9 @@ kind 中文默认：core 汇聚核心、chan 通道 FPGA、acq 信号采集、me
 
 清单行点击应 `p=diagram` + 对应 `v`/`m` 并 `focus`。
 
-## 文件拆分（妙搭 / 本地）
+## 文件组织（妙搭 / 本地）
+
+多文件工程默认拆分：
 
 ```
 index.html          React + Babel + 字体 + 依次加载脚本
@@ -209,6 +211,20 @@ XxxPage.jsx         可选：表格清单
 ```
 
 `index.html` 用 Babel standalone 时脚本顺序：data → Diagram → Inspector → 附加页 → App。模块挂 `window`。
+
+用户明确要求**单文件交付**时，只产出 `index.html`：按 `styles → DATA → components → App → mount` 分区内联；`DATA` 保持纯数据，不把业务模块名散落进组件。资源仍使用远端 URL，禁止 base64 塞入页面。
+
+## 交付前验收（必须）
+
+在真实浏览器中完成，不以“代码已生成”代替：
+
+- 首屏能加载，控制台无 error，资源无 404；执行「适配全图」后图签、分区、模块和主要走线均在视口内。
+- 实测滚轮锚点缩放、拖拽平移、点模块打开 Inspector、点空白/`Esc` 关闭；拖拽结束不得误触模块。
+- 实测全部视角、信号类型开关、搜索与 Enter 跳转、`0`/`+`/`-`/`F`、多拓扑时 `1`/`2`；关闭的边不显示，切面外模块正确 muted。
+- 选中模块后验证聚焦位置未被 Inspector 遮挡；连接关系可跳到对端；hash 刷新后能恢复 `p`/`v`/`view`/`m`。
+- 分别检查浅色图纸与深色仪器；在常规与较窄视口各检查一次，无文字裁切、面板重叠、横向溢出或系统默认亮色滚动条。
+- 目视核对所有边：只有水平/垂直段，箭头与线型颜色符合 `SIGNAL_TYPES`，标签不压模块；信号流开启后 pulse 沿原路径稳定运动。
+- 若实现画板总览或清单页，验证拓扑缩略图、清单筛选及跳回模块；最终至少保留框图全景和 Inspector 打开态两张截图用于交付核对。
 
 ## 禁止
 
