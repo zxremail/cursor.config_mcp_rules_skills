@@ -29,6 +29,31 @@ description: >-
 4. **默认不 push**；用户当场说 push / 推送 / 上传 Gerrit 才推。
 5. 遵守 git 安全协议：不改 `git config`；hook 失败则修问题后 **新 commit**（不要误 amend 失败提交）。
 
+## 禁止 Cursor Co-authored-by（强制）
+
+无论是否 Cursor 代为 `git commit`，提交说明里都 **不得** 出现：
+
+`Co-authored-by: Cursor <cursoragent@cursor.com>`
+
+以及任何 `Co-authored-by:` 指向 Cursor / `cursoragent@cursor.com` 的变体。
+
+| 禁止 | 必须 |
+|------|------|
+| 在 HEREDOC / `-m` / `git interpret-trailers` 里写上述 trailer | 标题、正文、`Change-Id` 照常；不要加 Cursor 作者行 |
+| 看见 hook/平台自动插入后留着 | `git commit` **成功后立刻** `git log -1 --format=%B`；若仍有该行则立刻去掉 |
+| 用 `--no-verify` / `--no-gpg-sign` 躲 hook | 只改 message，不跳过 hook |
+
+去掉方式（仅当 **本轮刚创建的 HEAD**、且 **尚未 push**）：
+
+```bash
+MSG=$(git log -1 --format=%B | grep -v -E '^Co-authored-by:[[:space:]]*Cursor[[:space:]]+<cursoragent@cursor.com>[[:space:]]*$')
+git commit --amend -m "$MSG"
+```
+
+这视为平台自动改写了 message，允许这一次 `--amend`（保留 `Change-Id` 与原标题/正文）。已 push 则 **不要** amend / force-push，只在对话里说明该 trailer 仍在远端。
+
+用户未要求时，**不要** 主动给其它真人加 `Co-authored-by`。
+
 ## Rigol / Gerrit 仓库标题行（用户给出格式时）
 
 用户若指定形如：
