@@ -17,7 +17,12 @@
       "args": [
         "D:\\Cursor.Code\\a.cursor.quick.tasks\\r.rea\\scripts\\rea.mjs",
         "mcp"
-      ]
+      ],
+      "env": {
+        "REA_ANALYSIS_PROVIDER": "ghidra",
+        "GHIDRA_INSTALL_DIR": "D:\\tools\\ghidra\\ghidra_12.1.4_PUBLIC",
+        "JAVA_HOME": "D:\\tools\\jdk\\jdk-21.0.13+9"
+      }
     }
   }
 }
