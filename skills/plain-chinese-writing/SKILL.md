@@ -1,11 +1,11 @@
 ---
 name: plain-chinese-writing
 description: >-
-  Rewrite technical reports, tables, headings, and diagram legends into clear,
-  plain Chinese for business and management readers while keeping real metrics
-  intact. Use when the user asks to 说人话, 让非技术人员或管理层一眼理解,
-  去黑话, 润色表格或标题, 用中文不要用英文, or when translating dense
-  engineering logs, acronyms, and internal field names into readable reports.
+  Rewrite technical reports, tables, headings, whiteboards, and diagram legends
+  into clear, plain Chinese for business and management readers while keeping
+  real metrics intact. Use when the user asks to 说人话, 让非技术人员或管理层一眼理解,
+  去黑话, 润色表格或标题, 用中文不要用英文, 画板框图改浅彩色, or when translating
+  dense engineering logs, acronyms, and internal field names into readable reports.
 ---
 
 # 说人话写作与改写规范
@@ -43,9 +43,17 @@ description: >-
 - **「涉及设备」等分类列用纯中文**：如 `锡膏检测仪 / 印刷机 / 回流焊炉`，不写 `SPI / DEK / Rehm`。
 - **关键行动列说人话**：每行必须让非技术读者直接看懂「要改什么问题、具体做什么、省下多少时间或钱」。
 
-### 3. 图表与文字颜色图例
-- 若图表下方存在「蓝：…… / 橙：…… / 紫：…… / 红：…… / 绿：……」类图例说明，**开头的颜色词必须加粗并染成对应字体色**。
-- 若平台正文字体调色盘有限（例如飞书云文档正文仅支持红、橙、黄、绿、蓝、紫、灰 7 色，不支持单独的「玫红」字体色），**应同步把图表内的对应色块改为调色盘支持的柔和同系色（如浅紫配标准「紫」）**，确保「图上色块」「颜色词字面」「字体实际颜色」三者完全一致，禁止出现色差。
+### 3. 飞书画板、图表与文字颜色图例
+- **每个飞书画板中的框图颜色相应改为浅彩色**：按对应图例语义，将深色底或高饱和重色框图统一改为**柔和浅彩色填充 + 同色系边框 + 深色文字（`#1f2329`）**，通过 `whiteboard +update --input_format raw --overwrite` 写回，并导出预览图核验效果。
+- **图表色块与图例文字 100% 同色**：下方存在「蓝：…… / 橙：…… / 紫：…… / 红：…… / 绿：……」类图例说明时，开头的颜色词必须加粗并染成对应字体色；遇到平台字体调色盘有限（如飞书云文档正文仅支持红、橙、黄、绿、蓝、紫、灰 7 色，不支持单独「玫红」），同步把画板内对应色块改为调色盘支持的柔和同系色，禁止出现色差：
+
+| 语义颜色 | 画板框图填充 | 画板框图边框 | 画板文字色 | 飞书正文图例 `text-color` |
+|---|---|---|---|---|
+| **蓝** | `#e1eaff` | `#5178c6` | `#1f2329` | `blue`（`rgb(36,91,219)`） |
+| **紫** | `#ece2fe` | `#8569cb` | `#1f2329` | `purple`（`rgb(100,37,208)`） |
+| **橙** | `#ffedd5` | `#e68a00` | `#1f2329` | `orange`（`rgb(222,120,2)`） |
+| **红** | `#fee2e2` | `#d9534f` | `#1f2329` | `red`（`rgb(216,57,49)`） |
+| **绿** | `#dff5e5` | `#509863` | `#1f2329` | `green`（`rgb(46,161,33)`） |
 
 ## 四、改写与交付自检流程
 
@@ -54,5 +62,5 @@ description: >-
 - [ ] **违禁词清零**：全文检索 `老板`、`领导`、`大白话`、`说人话`、`通俗`、`干啥`、`瞎拆`、`糊涂账`、反引号 `` ` ``，全部必须为 0 处。
 - [ ] **标题检查**：抽读全部标题大纲，确保无学术造词、无裸英文设备缩写、不看正文即可理解核心结论。
 - [ ] **表格检查**：无 4–5 字压缩口诀，无英文设备缩写充当设备名，无未翻译的统计字段名。
-- [ ] **图例一致性**：图表色块颜色与下方图例文字色一致、无跨色差误导。
+- [ ] **画板与图例一致性**：每个飞书画板中的框图均已改为柔和浅彩色 + 深色文字，并已导出预览图核对；下方图例颜色词加粗着色且与框图零色差。
 - [ ] **事实保真**：原始数据、比例、时间窗口、设备型号（型号专列）与关键边界条件未被误删或篡改。
